@@ -11,85 +11,85 @@
   <img src="https://img.shields.io/badge/AI%20Inference-Groq%20Cloud%20(GPT--OSS--120B)-F55036?logo=speedtest&logoColor=white" alt="Groq AI" />
   <img src="https://img.shields.io/badge/Tests-285%20Passed%20(100%25)-brightgreen" alt="Tests" />
   <img src="https://img.shields.io/badge/Engine-Deterministic%20Zero--Trust-blueviolet" alt="Deterministic Engine" />
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="License" />
 </p>
 
----
-
-## 📽️ Project Explanation & Video Walkthrough
-
-> ### 🔗 **[Click Here to Watch Project Explanation & Demo on Google Drive](https://drive.google.com/file/d/1sCnbPbyilQAvrAtnO3s8z1e1sXsrKpdt/view?usp=sharing)** 
->
-> 📌 *Replace the link above with your official Google Drive URL. This presentation covers the architectural design, zero-trust citation verifier, deterministic claim simulation, and a full live user journey from document ingestion to pre-hospitalization claim rehearsal.*
+<p align="center">
+  <img src="docs/screenshots/landing-hero.png" alt="SpadeScope Landing Page & Interactive Policy Desk" width="100%" />
+</p>
 
 ---
 
 ## 📑 Table of Contents
 
-- [🛡️ SpadeScope — Health Insurance Policy Intelligence Platform](#️-spadescope--health-insurance-policy-intelligence-platform)
-  - [📽️ Project Explanation \& Video Walkthrough](#️-project-explanation--video-walkthrough)
-  - [📑 Table of Contents](#-table-of-contents)
-  - [1. Executive Overview \& The Problem](#1-executive-overview--the-problem)
-    - [The Real-World Crisis:](#the-real-world-crisis)
-  - [2. The SpadeScope Zero-Trust Difference](#2-the-spadescope-zero-trust-difference)
-  - [3. Workspaces \& Core Capabilities](#3-workspaces--core-capabilities)
-    - [💬 Ask My Policy (Grounded Q\&A \& Intent Router)](#-ask-my-policy-grounded-qa--intent-router)
-    - [🏥 Claim Rehearsal Simulator](#-claim-rehearsal-simulator)
-    - [⚙️ Deterministic Scenario Analyzer](#️-deterministic-scenario-analyzer)
-    - [⚖️ Cross-Policy Comparison Matrix](#️-cross-policy-comparison-matrix)
-    - [🔍 Policy Explorer \& Fact Grounding](#-policy-explorer--fact-grounding)
-    - [📁 Document Library \& GridFS Cloud Store](#-document-library--gridfs-cloud-store)
-  - [4. System Architecture \& Data Flow](#4-system-architecture--data-flow)
-  - [5. Technology Stack](#5-technology-stack)
-    - [Frontend Architecture](#frontend-architecture)
-    - [Backend \& AI Engines](#backend--ai-engines)
-    - [Database \& Storage](#database--storage)
-  - [6. API Endpoints Reference](#6-api-endpoints-reference)
-  - [7. Local Setup \& Quick Start](#7-local-setup--quick-start)
-    - [Prerequisites](#prerequisites)
-    - [Step 1: Clone Repository \& Setup Backend](#step-1-clone-repository--setup-backend)
-    - [Step 2: Configure Environment Variables](#step-2-configure-environment-variables)
-    - [Step 3: Install Frontend Dependencies](#step-3-install-frontend-dependencies)
-    - [Step 4: Run the Application](#step-4-run-the-application)
-      - [Option A: Full-Stack Development Mode (Dual Process)](#option-a-full-stack-development-mode-dual-process)
-      - [Option B: Standalone Unified Production Server](#option-b-standalone-unified-production-server)
-  - [8. Production Cloud Deployment](#8-production-cloud-deployment)
-    - [Backend Deployment (Render / Railway / AWS ECS)](#backend-deployment-render--railway--aws-ecs)
-    - [Frontend Deployment (Vercel / Netlify)](#frontend-deployment-vercel--netlify)
-  - [9. Testing, Benchmark \& Quality Verification](#9-testing-benchmark--quality-verification)
-    - [What the Test Suite Verifies:](#what-the-test-suite-verifies)
-  - [10. Project Directory Layout](#10-project-directory-layout)
-  - [11. Legal Disclaimer](#11-legal-disclaimer)
+- [1. Visual Showcase](#-1-visual-showcase)
+- [2. Executive Overview & The Problem](#-2-executive-overview--the-problem)
+- [3. The SpadeScope Zero-Trust Difference](#-3-the-spadescope-zero-trust-difference)
+- [4. Workspaces & Core Capabilities](#-4-workspaces--core-capabilities)
+- [5. System Architecture & Data Flow](#-5-system-architecture--data-flow)
+- [6. Technology Stack](#-6-technology-stack)
+- [7. API Endpoints Reference](#-7-api-endpoints-reference)
+- [8. Local Setup & Quick Start](#-8-local-setup--quick-start)
+- [9. Production Cloud Deployment](#-9-production-cloud-deployment)
+- [10. Testing & Quality Verification](#-10-testing--quality-verification)
+- [11. Project Directory Layout](#-11-project-directory-layout)
+- [12. Legal Disclaimer](#-12-legal-disclaimer)
 
 ---
 
-## 1. Executive Overview & The Problem
+## 📸 1. Visual Showcase
 
-Indian health insurance policies are notoriously dense legal instruments—often **30 to 60 pages** of fine print filled with complex room-rent proportionate deductions, pre-existing disease (PED) waiting periods, procedural sublimits, and mandatory co-payments.
+### Command Dashboard & Active Policy Engine
+Monitor indexed policies, launch any of the 5 analytical engines, and inspect extracted contractual facts bound to your uploaded schedule.
 
-### The Real-World Crisis:
-- **70% of Claim Reductions** occur due to non-medical consumables, unverified room-category upgrades, or premature claims made during waiting periods.
-- **Generic LLM Chatbots Fail**: Standard generative models hallucinate coverage approvals, fabricate policy clauses, or confuse general health tips with active contractual covenants.
-- **The Financial Shock**: Policyholders only discover exclusions at the hospital billing desk when faced with unexpected **₹50,000 – ₹2,50,000** out-of-pocket bills.
-
-**SpadeScope** solves this by bridging the gap between natural language policy inquiries and contractual certainty. It combines high-speed Groq AI inference (`openai/gpt-oss-120b`) with a **deterministic Python verification kernel** that guarantees every single claim and verdict is backed by verbatim, mathematically verified policy text.
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="SpadeScope Command Dashboard" width="100%" />
+</p>
 
 ---
 
-## 2. The SpadeScope Zero-Trust Difference
+### Ask My Policy (Grounded Q&A) & Claim Rehearsal Simulator
+| Ask My Policy — Verbatim Clause Q&A | Claim Rehearsal — Pre-Admission Stress Test |
+| :---: | :---: |
+| <img src="docs/screenshots/ask-policy.png" alt="Ask My Policy Workspace" width="100%" /> | <img src="docs/screenshots/claim-rehearsal.png" alt="Claim Rehearsal Simulator" width="100%" /> |
+| **Zero-Hallucination Chat**: Intent routing + Unicode NFKC substring verification against policy chunks. | **Financial Exposure Engine**: Estimates out-of-pocket costs from room-rent caps, co-pays, and sub-limits. |
+
+---
+
+### Financial Impact Simulator & Tenant-Isolated Authentication
+| Interactive Rupee Impact Calculator | Secure Salted PBKDF2 Authentication |
+| :---: | :---: |
+| <img src="docs/screenshots/landing-financial.png" alt="Financial Impact Simulator" width="100%" /> | <img src="docs/screenshots/login-page.png" alt="SpadeScope Login Page" width="100%" /> |
+| **Live Proportionate Deduction Slider**: Visualizes how a 1% room-rent cap escalates out-of-pocket hospital bills. | **Tenant-Isolated Access**: Salted PBKDF2-SHA256 hashing + JWT sessions backed by MongoDB Atlas or local store. |
+
+---
+
+## 🎯 2. Executive Overview & The Problem
+
+Indian health insurance policies are notoriously dense legal instruments—often **30 to 60 pages** of fine print filled with room-rent proportionate deductions, pre-existing disease (PED) waiting periods, procedural sub-limits, and mandatory co-payments.
+
+### The Real-World Crisis
+- **Unexpected Claim Reductions**: Non-medical consumables, unverified room-category upgrades, or premature claims during waiting periods silently cut payouts.
+- **Generic LLM Chatbots Fail**: Standard generative models hallucinate coverage approvals, fabricate clauses, or confuse general health advice with active contractual covenants.
+- **Financial Shock at Discharge**: Policyholders often discover exclusions only at the hospital billing desk when facing **₹50,000 – ₹2,50,000+** out-of-pocket bills.
+
+**SpadeScope** bridges natural-language policy inquiries and contractual certainty by pairing **Groq Cloud inference (`openai/gpt-oss-120b`)** with a **deterministic Python verification kernel**—guaranteeing that cited clauses exist verbatim in the uploaded PDF.
+
+---
+
+## 🛡️ 3. The SpadeScope Zero-Trust Difference
 
 | Feature | Generic AI Wrapper / Chatbot | 🛡️ SpadeScope Platform |
 | :--- | :--- | :--- |
-| **Citation Integrity** | Hallucinates quotes or paraphrases clauses | **Verbatim Unicode substring matching** in Python; rejects ungrounded quotes |
-| **Coverage Verdicts** | Confidently answers "Yes, covered!" | Strict categorical taxonomy (`Covered`, `Excluded`, `Depends`, `Not Stated`) |
+| **Citation Integrity** | Hallucinates quotes or paraphrases clauses | **Verbatim Unicode NFKC substring matching** in Python; rejects ungrounded quotes |
+| **Coverage Verdicts** | Confidently guesses "Yes, covered!" | Strict categorical taxonomy (`Covered`, `Excluded`, `Depends`, `Not Stated`) |
 | **Waiting Periods & Co-pays** | LLM guesses arithmetic and timeframes | **Headless deterministic rule engine** (zero LLM variance) |
-| **Room Rent Penalties** | Often ignores proportionate deductions | Automatically calculates tariff penalties if room category exceeds policy cap |
-| **Intent Handling** | Blurs specific claims with general advice | **5-Tier Intent Classifier** separating policy questions from general health guidance |
-| **Data Privacy** | Stores raw files insecurely or in public buckets | **Owner-scoped MongoDB GridFS** with cascading erasure and zero plaintext disk exposure |
+| **Room Rent Penalties** | Ignores proportionate deductions | Automatically computes tariff penalties when room category exceeds policy cap |
+| **Intent Handling** | Blurs policy terms with generic advice | **5-Tier Intent Classifier** separating contract questions from general insurance education |
+| **Data Privacy** | Unscoped or shared storage | **Owner-scoped MongoDB GridFS** with cascading deletion (plus offline local fallback) |
 
 ---
 
-## 3. Workspaces & Core Capabilities
+## 🧩 4. Workspaces & Core Capabilities
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -106,52 +106,33 @@ Indian health insurance policies are notoriously dense legal instruments—often
 ```
 
 ### 💬 Ask My Policy (Grounded Q&A & Intent Router)
-- **Natural Language Inquiry**: Answers complex questions regarding surgical coverage, day-care treatments, AYUSH benefits, and organ donor expenses.
-- **5-Way Query Intent Classification**:
-  1. *Specific Coverage Question* ("Is my knee surgery covered?")
-  2. *General Policy Overview* ("What does my policy cover?")
-  3. *Exclusion Summary* ("What are the permanent exclusions?")
-  4. *Focused Clause Explanation* ("Explain the pre-existing disease waiting period")
-  5. *General Insurance Education* ("How does health insurance portability work?")
-- **Evidence Integrity & Verification Badge**: The "SpadeScope Verified" badge is displayed **only** when all retrieved citations pass rigorous Unicode NFKC substring verification against the original document chunks.
-- **ChatGPT / Gemini UX**: Complete with an obsidian fixed sidebar, session history persistence, collapsible past dialogues, and a floating dock input bar.
+- **5-Way Query Intent Classification**: Distinguishes *Specific Coverage*, *Policy Overview*, *Exclusions Summary*, *Clause Explanations*, and *General Insurance Education*.
+- **SpadeScope Verified Badge**: Displayed only when retrieved citations pass Unicode NFKC substring verification against indexed document chunks.
+- **Persistent Thread History**: Sidebar dialogue history scoped to the authenticated user and policy.
 
 ### 🏥 Claim Rehearsal Simulator
-- **Pre-Hospitalization Stress Test**: Simulates planned hospital stays before pre-authorization submission.
-- **Financial Liability Calculator**:
-  - Predicts estimated bill vs. insurer liability vs. policyholder out-of-pocket expense.
-  - Accounts for entry-age co-pays, sublimits (e.g. Cataract ₹40k cap), and proportionate room-rent deductions.
-- **Interactive Action Checklist**: Grouped into *Pre-Admission*, *Medical Records*, *Financial Clearances*, and *TPA Coordination*.
-- **Targeted TPA / Insurer Scripts**: Generates ready-to-copy contractual questions to ask hospital TPAs to prevent claim settlement disputes.
+- **Pre-Hospitalization Stress Test**: Estimates total bill vs. insurer liability vs. out-of-pocket exposure prior to cashless pre-authorization.
+- **Accounts for Real Tariff Rules**: Models entry-age co-pays, procedural sub-limits (e.g., Cataract caps), and proportionate room-rent deductions.
+- **Action Checklists & TPA Scripts**: Generates pre-admission document checklists and targeted contractual questions for hospital TPA desks.
 
 ### ⚙️ Deterministic Scenario Analyzer
-- **Zero-LLM Rule Engine**: 100% deterministic evaluation of waiting periods and policy clauses:
-  - **Pre-Existing Disease (PED)**: Accurately checks elapsed policy tenure against 12, 24, 36, or 48-month waiting periods.
-  - **Initial 30-Day Illness Waiting Period**: Validates elapsed policy days and respects statutory accidental injury waivers.
-  - **Specific Ailment Waiting Periods**: Resolves 24-month waiting periods for cataracts, joint replacements, hernias, and kidney stones.
-  - **Entry-Age Co-Payments**: Evaluates senior citizen co-payment thresholds (e.g., 61+ years) and correctly differentiates 0% base plans.
+- **Zero-LLM Rule Engine**: Evaluates 30-day initial waiting periods (with accidental injury waivers), 24-month specific ailment waiting periods, 12–48 month PED waiting periods, and senior citizen co-pay thresholds.
 
 ### ⚖️ Cross-Policy Comparison Matrix
-- **7-Dimension Side-by-Side Analysis**: Evaluates Sum Insured, PED Waiting Periods, Initial Waiting Period, Specific Disease Waiting Periods, Co-payments, Bariatric/Obesity Surgery limits, and Modern Treatment allowances.
-- **Protection Gap Indicator**: Flags disadvantageous clauses, restrictive room-rent limits, or extended waiting periods with severity alerts (`Caution`, `Conditional Gap`).
+- **7-Dimension Side-by-Side Analysis**: Compares Sum Insured, PED Waiting Period, Initial Waiting Period, Specific Disease Waiting Period, Co-payments, Bariatric/Obesity limits, and Modern Treatments with protection gap alerts.
 
-### 🔍 Policy Explorer & Fact Grounding
-- **Page-by-Page Viewer**: Inspect extracted text chunks alongside character counts and page indices.
-- **Candidate Fact Discovery**: Automatically extracts structured facts (waiting periods, exclusions, limits, co-payments) with extraction confidence and conditionality flags.
-
-### 📁 Document Library & GridFS Cloud Store
-- **Drag-and-Drop Ingestion**: Upload official policy wordings in PDF format (up to 20MB).
-- **Owner-Scoped Tenant Isolation**: Every document, Q&A session, and simulation is strictly bound to the authenticated user ID.
-- **Cascading Database Erasure**: Deleting a policy cleans up GridFS binary chunks, metadata, conversation threads, and rehearsal records.
+### 🔍 Policy Explorer & 📁 Document Library
+- **Page-by-Page Text Viewer**: Inspect extracted PyMuPDF chunks, page coordinates, and candidate policy facts.
+- **Drag-and-Drop PDF Ingestion**: Upload policy schedules up to 20 MB with owner-scoped isolation and cascading delete across GridFS, metadata, conversations, and analysis history.
 
 ---
 
-## 4. System Architecture & Data Flow
+## 🏗️ 5. System Architecture & Data Flow
 
 ```text
                                   ┌───────────────────────────────┐
                                   │      React 18 + Vite SPA      │
-                                  │  Tailwind CSS • Lucide Icons  │
+                                  │  Tailwind CSS • GSAP • Lucide │
                                   └───────────────┬───────────────┘
                                                   │ HTTPS / REST (JWT Bearer)
                                                   ▼
@@ -192,233 +173,187 @@ Indian health insurance policies are notoriously dense legal instruments—often
                                │  • User Profiles (PBKDF2) │
                                │  • GridFS PDF Documents   │
                                │  • Dialogue History Store │
-                               │  • Simulation Audits      │
+                               │  • Analysis Records       │
                                └───────────────────────────┘
 ```
 
 ---
 
-## 5. Technology Stack
+## 🧰 6. Technology Stack
 
-### Frontend Architecture
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite 5 (Fast HMR, optimized production chunks)
-- **Styling**: Tailwind CSS with custom medical InsurTech palette (`emerald`, `slate`, `amber`, `rose`)
-- **Routing**: React Router DOM v6
-- **Animations & Icons**: Lucide React + GSAP
-- **State Management**: Native React Context (`AuthContext`) + type-safe REST client
-
-### Backend & AI Engines
-- **API Framework**: FastAPI 0.115+ (Python 3.11+)
-- **ASGI Server**: Uvicorn
-- **PDF Engine**: PyMuPDF (`fitz` / `pymupdf < 2.0`)
-- **Data Validation**: Pydantic v2
-- **AI Model**: `openai/gpt-oss-120b` via Groq Cloud High-Speed Inference
-- **Deterministic Evaluation**: Pure Python rule engines for claims, waiting periods, and tariffs
-
-### Database & Storage
-- **Database**: MongoDB Atlas (GridFS for binary PDF chunks + native collections for metadata)
-- **Authentication**: JWT Bearer tokens with SHA-256 PBKDF2 password hashing
-- **Local Fallback**: Automatically falls back to local data store (`data/local_users.json`) if MongoDB URI is omitted, allowing complete offline functionality
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite 5, Tailwind CSS, React Router v6, GSAP, Lucide Icons |
+| **Backend** | FastAPI, Uvicorn, Pydantic v2, PyMuPDF (`pymupdf < 2.0`), PyJWT |
+| **AI & Retrieval** | Groq Cloud SDK (`openai/gpt-oss-120b` + fallback `openai/gpt-oss-20b`), BM25 Lexical Ranker, Unicode NFKC Substring Gate |
+| **Database & Storage** | MongoDB Atlas + GridFS (with automatic local fallback via `data/local_users.json` + in-memory cache when `MONGODB_URI` is unset) |
 
 ---
 
-## 6. API Endpoints Reference
+## 🔌 7. API Endpoints Reference
 
-| Method | Endpoint | Description | Auth Required |
+| Method | Endpoint | Description | Auth |
 | :--- | :--- | :--- | :---: |
 | `POST` | `/api/v1/auth/register` | Register new user account (salted PBKDF2) | No |
 | `POST` | `/api/v1/auth/login` | Authenticate user & issue JWT Bearer Token | No |
-| `GET` | `/api/v1/auth/me` | Retrieve profile of the current authenticated user | Yes |
-| `GET` | `/api/v1/policies` | List all uploaded policies for the authenticated user | Yes |
-| `POST` | `/api/v1/policies/upload` | Upload policy PDF (ingested into MongoDB GridFS) | Yes |
-| `GET` | `/api/v1/policies/{id}` | Retrieve policy details, metadata, and extracted facts | Yes |
-| `DELETE` | `/api/v1/policies/{id}` | Cascading deletion of policy, chunks, and chat history | Yes |
-| `POST` | `/api/v1/qa/ask` | Ask coverage question (Intent routing + Verbatim quotes) | Yes |
-| `GET` | `/api/v1/qa/conversations` | Retrieve past Q&A conversations list | Yes |
-| `GET` | `/api/v1/qa/conversations/{id}` | Fetch full message thread for a policy conversation | Yes |
-| `POST` | `/api/v1/scenarios/evaluate` | Deterministic evaluation of waiting periods & co-pay | Yes |
-| `POST` | `/api/v1/rehearsal/simulate` | Run pre-hospitalization claim rehearsal simulation | Yes |
+| `GET` | `/api/v1/auth/me` | Retrieve current authenticated user profile | Yes |
+| `GET` | `/api/v1/policies` | List all accessible policies for the user | Yes |
+| `POST` | `/api/v1/policies/upload` | Upload & index policy PDF | Yes |
+| `GET` | `/api/v1/policies/{id}` | Retrieve policy metadata & extracted facts | Yes |
+| `DELETE` | `/api/v1/policies/{id}` | Cascading deletion of policy, chunks & history | Yes |
+| `POST` | `/api/v1/qa/ask` | Grounded policy Q&A with verbatim citations | Yes |
+| `GET` | `/api/v1/qa/conversations` | List past Q&A conversations | Yes |
+| `POST` | `/api/v1/scenarios/evaluate` | Deterministic waiting-period & co-pay evaluation | Yes |
+| `POST` | `/api/v1/rehearsal/simulate` | Run pre-hospitalization claim rehearsal | Yes |
 | `GET` | `/api/v1/rehearsal/history` | Retrieve past claim rehearsal records | Yes |
-| `POST` | `/api/v1/comparison/matrix` | Compare two policies across 7 standardized dimensions | Yes |
-| `GET` | `/api/v1/dashboard/metrics` | Retrieve aggregated portfolio & policy analytics | Yes |
-| `GET` | `/api/v1/health` | System health check (Database, Storage, & AI status) | No |
+| `POST` | `/api/v1/comparison/matrix` | Compare two policies across 7 dimensions | Yes |
+| `GET` | `/api/v1/dashboard/summary` | Retrieve dashboard portfolio & engine summary | Yes |
+| `GET` | `/api/v1/health` | Service & MongoDB Atlas health check | No |
+
+Interactive OpenAPI docs are available at `/docs` when the backend is running.
 
 ---
 
-## 7. Local Setup & Quick Start
+## 🚀 8. Local Setup & Quick Start
 
 ### Prerequisites
-- **Python**: 3.11 or higher
-- **Node.js**: 18.0 or higher (with `npm`)
-- **Groq API Key**: Free API key from [console.groq.com](https://console.groq.com)
-- **MongoDB Atlas** (Optional): Free M0 cluster URI (runs locally if omitted)
+- **Python**: 3.11+
+- **Node.js**: 18.0+ (with `npm`)
+- **Groq API Key**: Free key from [console.groq.com](https://console.groq.com)
+- **MongoDB Atlas** *(Optional)*: Connection URI (falls back to local storage if omitted)
 
----
+### Step 1: Clone & Install Backend Dependencies
 
-### Step 1: Clone Repository & Setup Backend
+```bash
+git clone https://github.com/Yug-dev0/SpadeScope.git
+cd SpadeScope
 
-```powershell
-# 1. Clone repository
-git clone https://github.com/<your-username>/spadescope.git
-cd spadescope
-
-# 2. Create and activate Python virtual environment
-python -m venv .venv
-# On Windows (PowerShell):
-.\.venv\Scripts\Activate.ps1
-# On macOS / Linux:
-# source .venv/bin/activate
-
-# 3. Upgrade pip and install dependencies
+python3 -m venv .venv
+source .venv/bin/activate        # On Windows: .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
----
-
 ### Step 2: Configure Environment Variables
 
-Create a `.env` file in the repository root (or copy from `.env.example`):
+Copy `.env.example` to `.env` in the repository root:
 
 ```dotenv
-# AI LLM Provider (Required for natural language Q&A)
+# Required for Ask My Policy (Groq AI Q&A)
 GROQ_API_KEY=gsk_your_groq_api_key_here
 SPADESCOPE_GROQ_MODEL=openai/gpt-oss-120b
 
-# Database Persistence (Optional: falls back to local data store if omitted)
+# Optional: MongoDB Atlas (leave blank for offline local/in-memory mode)
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=SpadeScope
 MONGODB_DATABASE=spadescope
 
-# Security & JWT Token Signing
-SPADESCOPE_JWT_SECRET=super_secret_production_key_replace_with_32_random_bytes
+# Recommended in production
+SPADESCOPE_JWT_SECRET=replace_with_a_long_random_secret
 ```
-
----
 
 ### Step 3: Install Frontend Dependencies
 
-```powershell
+```bash
 npm install --prefix frontend
 ```
 
----
-
 ### Step 4: Run the Application
 
-#### Option A: Full-Stack Development Mode (Dual Process)
-
-In **Terminal 1** (Start FastAPI Backend):
-```powershell
+#### Option A: Development Mode (Dual Process)
+```bash
+# Terminal 1 — FastAPI Backend (http://localhost:8000)
 python -m backend.main
-```
-*Backend runs on `http://localhost:8000` (Interactive Swagger docs: `http://localhost:8000/docs`).*
 
-In **Terminal 2** (Start React Frontend with Vite HMR):
-```powershell
+# Terminal 2 — React + Vite Frontend (http://localhost:5173)
 npm run dev --prefix frontend
 ```
-*Frontend will launch at `http://localhost:5173`.*
+> *Tip: If port `8000` is occupied on your machine, start the backend with `PORT=8010 python -m backend.main` and the frontend with `VITE_BACKEND_URL=http://127.0.0.1:8010 npm run dev --prefix frontend`.*
 
-#### Option B: Standalone Unified Production Server
-Because the React single page app compiles directly into `frontend/dist/`, running `python -m backend.main` serves the complete React SPA, API routes, and static assets from `http://localhost:8000/` in a single command!
-
----
-
-## 8. Production Cloud Deployment
-
-SpadeScope is engineered for decoupled cloud deployment:
-
-### Backend Deployment (Render / Railway / AWS ECS)
-1. **Docker Runtime**: The repository includes a production-ready `Dockerfile`. Render auto-detects it.
-2. Set Environment Variables: `GROQ_API_KEY`, `MONGODB_URI`, `SPADESCOPE_JWT_SECRET`, and `PYTHONPATH=.`.
-3. Set Health Check path to `/api/v1/health`.
-
-### Frontend Deployment (Vercel / Netlify)
-1. Link your Git repository to **Vercel**.
-2. Set **Root Directory** to `frontend`.
-3. Set **Framework Preset** to `Vite`.
-4. Configure Environment Variable:
-   - `VITE_API_BASE_URL`: `https://<your-backend-api-domain>.com`
-5. The included [`frontend/vercel.json`](file:///d:/MERN_ENDTERM_PROJECT/frontend/vercel.json) handles SPA client-side routing automatically.
+#### Option B: Unified Production Server
+Build the React app into `frontend/dist/` and serve both API + SPA from FastAPI:
+```bash
+npm run build --prefix frontend
+python -m backend.main
+```
 
 ---
 
-## 9. Testing, Benchmark & Quality Verification
+## ☁️ 9. Production Cloud Deployment
 
-SpadeScope includes a 100% offline-evaluable automated test suite:
+- **Backend (Render / Railway / Docker)**: Uses the included [`Dockerfile`](Dockerfile), sets `GROQ_API_KEY`, `MONGODB_URI`, `SPADESCOPE_JWT_SECRET`, `SPADESCOPE_ALLOWED_ORIGINS`, and uses `/api/v1/health` as the health check endpoint.
+- **Frontend (Vercel / Netlify)**: Set root directory to `frontend`, framework preset to `Vite`, and configure `VITE_API_BASE_URL` to your deployed backend URL. SPA routing is configured in [`frontend/vercel.json`](frontend/vercel.json).
 
-```powershell
-# Run the complete test suite
+---
+
+## 🧪 10. Testing & Quality Verification
+
+SpadeScope includes an offline-evaluable automated backend test suite and TypeScript frontend build verification:
+
+```bash
+# Run backend test suite
 pytest -q
+
+# Verify frontend TypeScript & production bundle
+npm run build --prefix frontend
 ```
 
 ```text
-........................................................................ [ 25%]
-........................................................................ [ 50%]
-........................................................s............... [ 75%]
-......................................................................   [100%]
-===================== 285 passed, 1 skipped in 18.38s =====================
+===================== 285 passed, 1 skipped in 9.67s =====================
 ```
 
-### What the Test Suite Verifies:
-1. **Evidence Grounding**: Mathematical verification of Unicode NFKC normalization and quote boundaries.
-2. **Deterministic Waiting Periods**: Pre-existing disease duration conversions (years to months) and 30-day initial illness waivers.
-3. **Claim Rehearsal Accuracy**: Correct computation of room-rent proportionate deductions, procedural sublimits, and out-of-pocket liabilities.
-4. **Tenant Isolation**: Multi-tenant database boundary verification (users cannot query or delete unowned records).
-5. **Contract Compatibility**: Dual-ID resolution (MongoDB `_id` vs SHA-256 fingerprint) and cascading resource destruction.
+**What the suite verifies:**
+1. **Evidence Grounding**: Unicode NFKC normalization and verbatim quote boundary enforcement.
+2. **Deterministic Rule Engines**: PED tenure conversions, 30-day initial waiting periods, and accidental injury waivers.
+3. **Claim Rehearsal Math**: Room-rent proportionate deductions, procedural sub-limits, and out-of-pocket exposure.
+4. **Tenant Isolation**: Multi-tenant ownership boundaries across GridFS, policies, conversations, and analyses.
+5. **MongoDB Health & Integration**: Credential redaction, index creation, and dual-ID resolution.
 
 ---
 
-## 10. Project Directory Layout
+## 📁 11. Project Directory Layout
 
 ```text
-spadescope/
-├── backend/                       # Python FastAPI Application Core
-│   ├── api/                       # REST endpoints (auth, policies, qa, scenarios, rehearsal, etc.)
-│   ├── database/                  # MongoDB Atlas client, repositories, GridFS storage, indexes
+SpadeScope/
+├── backend/                       # FastAPI Backend Core
+│   ├── api/                       # REST routers (auth, policies, qa, scenarios, rehearsal, comparison, dashboard)
+│   ├── database/                  # MongoDB Atlas client, GridFS storage, repositories, schema & healthcheck
 │   ├── document_processing/       # PyMuPDF text extraction, Unicode NFKC normalizer, chunker
 │   ├── domain/                    # Deterministic rule engines, scenario & comparison models
-│   ├── llm/                       # Resilient Groq Cloud SDK client & error handlers
+│   ├── llm/                       # Resilient Groq Cloud SDK client & error taxonomy
 │   ├── qa/                        # Intent classifier, BM25 retrieval ranker, citation verifier
-│   ├── services/                  # Headless business services (PolicyService, AuthService, etc.)
-│   ├── config.py                  # Pydantic application settings & environment schema
-│   └── main.py                    # Server entrypoint, CORS configuration & lifespan events
-├── frontend/                      # React 18 + TypeScript + Vite Single Page Application
+│   ├── services/                  # Business services (AuthService, PolicyService, ClaimRehearsalService)
+│   ├── config.py                  # Environment-backed Settings dataclass
+│   └── main.py                    # FastAPI entrypoint, CORS guard & SPA static fallback
+├── frontend/                      # React 18 + TypeScript + Vite SPA
 │   ├── src/
-│   │   ├── components/            # Reusable components (Navbar, Footer, CardTilt, Badges)
-│   │   ├── context/               # AuthContext (JWT session state, token persistence)
-│   │   ├── layouts/               # AppLayout (ChatGPT-style dual pane & standard layouts)
-│   │   ├── lib/                   # Typed API client, TypeScript definitions, helpers
-│   │   └── pages/                 # AskPolicy, ClaimRehearsal, Explorer, Comparison, Dashboard
-│   ├── package.json               # Frontend dependencies & npm scripts
-│   ├── tailwind.config.js         # Healthcare InsurTech color palette & design tokens
-│   └── vite.config.ts             # Vite bundler configuration & backend API reverse proxy
+│   │   ├── components/            # Navbar, Footer, CardTilt, ClauseAuditTicker
+│   │   ├── context/               # AuthContext (JWT session state)
+│   │   ├── layouts/               # AppLayout & AuthLayout (animated evidence preview)
+│   │   ├── lib/                   # Typed API client & TypeScript contracts
+│   │   └── pages/                 # Landing, Dashboard, AskPolicy, ClaimRehearsal, Scenarios, Comparison, Explorer, Library
+│   └── vite.config.ts             # Vite config & /api reverse proxy
+├── docs/
+│   └── screenshots/               # Live UI screenshots embedded in README
 ├── evaluation/                    # Ground-truth benchmarks & gold fact datasets
-│   ├── comparison_benchmarks.json # Standardized comparison evaluation dimensions
-│   ├── gold_facts.json            # Verified policy facts for offline evaluation tests
-│   ├── questions.json             # Benchmark QA evaluation suite
-│   └── schedule_benchmarks.json   # Waiting period & sublimit evaluation benchmarks
-├── pdfs/                          # Public benchmark insurance policy schedules
-├── scripts/                       # Operational CLI utilities, DB healthcheck, and smoke tests
-├── tests/                         # Comprehensive 285-test automated test suite
+├── pdfs/                          # Bundled sample Indian health insurance policy schedules
+├── scripts/                       # CLI utilities, DB healthcheck, migration & evaluation harnesses
+├── tests/                         # Automated test suite (285 passed, 1 skipped)
 ├── .env.example                   # Environment variable template
 ├── Dockerfile                     # Multi-stage production container definition
-├── package.json                   # Root monorepo workspace orchestration
+├── package.json                   # Root workspace scripts
 ├── pytest.ini                     # Pytest configuration
-├── requirements.txt               # Pinned Python backend dependencies
-└── README.md                      # Platform documentation
+└── requirements.txt               # Pinned Python dependencies
 ```
 
 ---
 
-## 11. Legal Disclaimer
+## ⚠️ 12. Legal Disclaimer
 
 > [!IMPORTANT]
-> **SpadeScope is an automated informational intelligence and pre-admission simulation tool** designed to assist policyholders in understanding dense policy wording and contractual provisions. It does **not** constitute legal advice, insurance underwriting, or a formal claim settlement guarantee. All final claim settlements, pre-authorizations, and coverage decisions are governed strictly by the respective insurance company and the terms stated in your active Policy Schedule and IRDAI regulations.
+> **SpadeScope is an automated informational intelligence and pre-admission simulation tool** designed to assist policyholders in understanding dense policy wording and contractual provisions. It does **not** constitute legal advice, insurance underwriting, or a formal claim settlement guarantee. All final claim settlements, cashless pre-authorizations, and coverage decisions are governed strictly by the respective insurance company, licensed TPA, active Policy Schedule, and IRDAI regulations.
 
 ---
 
 <p align="center">
-  Built with ❤️ for Indian policyholders • Engineered for clinical evidence integrity and zero-trust certainty.
+  Built for Indian policyholders • Engineered for clinical evidence integrity and zero-trust certainty.
 </p>
