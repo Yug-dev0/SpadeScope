@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary, ScenarioResponse, ScenarioRecord } from '../lib/types';
+import { CopyButton } from '../components/CopyButton';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ScenarioAnalyzerPage: React.FC = () => {
@@ -557,6 +558,10 @@ export const ScenarioAnalyzerPage: React.FC = () => {
                             {result.decision_state}
                           </span>
                         )}
+                        <CopyButton
+                          text={`${result.headline}\n${result.explanation}`}
+                          label="Copy result"
+                        />
                       </div>
                       <h2 className="text-base sm:text-lg font-bold text-slate-900">{result.headline}</h2>
                     </div>
