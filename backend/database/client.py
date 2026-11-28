@@ -45,8 +45,10 @@ def redact_mongo_uri(uri: str | None) -> str:
                 masked_netloc = f"{user}:*****@{host}"
             else:
                 masked_netloc = f"*****@{host}"
-            return urlunsplit((parts.scheme, masked_netloc, parts.path, parts.query, parts.fragment))
-        return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
+        else:
+            masked_netloc = netloc
+        query = re.sub(r"(?i)(password|pwd|secret)=([^&]+)", r"\1=*****", parts.query)
+        return urlunsplit((parts.scheme, masked_netloc, parts.path, query, parts.fragment))
     except Exception:
         # Fallback regex substitution
         return _PASSWORD_URI_RE.sub(r":*****@", cleaned)
