@@ -36,6 +36,8 @@ import { api } from '../lib/api-client';
 import type { DashboardSummaryResponse, PolicySummary, PolicyFactItem } from '../lib/types';
 import { useAuth } from '../context/AuthContext';
 import { CardTilt } from '../components/CardTilt';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // ============================================================================
 // Animated Number Counter Component (GSAP-powered, reduced-motion safe)
@@ -144,6 +146,7 @@ const ILLUSTRATIVE_BENCHMARKS: EvidenceItem[] = [
 ];
 
 export const DashboardPage: React.FC = () => {
+  useDocumentTitle('Dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -536,17 +539,18 @@ export const DashboardPage: React.FC = () => {
     }
   };
 
-  // Filtered policies list for the documents shelf
+  // Filtered policies list for the documents shelf (debounced for smooth typing)
+  const debouncedSearchTerm = useDebouncedValue(searchTerm, 180);
   const filteredPolicies = useMemo(() => {
     if (!data?.recent_policies) return [];
-    if (!searchTerm.trim()) return data.recent_policies;
-    const term = searchTerm.toLowerCase();
+    if (!debouncedSearchTerm.trim()) return data.recent_policies;
+    const term = debouncedSearchTerm.toLowerCase();
     return data.recent_policies.filter((p) => {
       const name = (p.filename || p.document_name || '').toLowerCase();
       const status = (p.status || p.processing_status || '').toLowerCase();
       return name.includes(term) || status.includes(term);
     });
-  }, [data?.recent_policies, searchTerm]);
+  }, [data?.recent_policies, debouncedSearchTerm]);
 
   const displayName = user?.display_name || user?.email?.split('@')[0] || '';
 
