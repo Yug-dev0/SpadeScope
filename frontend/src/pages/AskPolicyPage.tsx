@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { api, getStoredUser } from '../lib/api-client';
 import type { PolicySummary, AnswerResponse, ConversationSummaryItem } from '../lib/types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 interface QAMessage {
   question: string;
@@ -247,6 +248,7 @@ const FormattedMarkdown: React.FC<{ content: string }> = ({ content }) => {
 };
 
 export const AskPolicyPage: React.FC = () => {
+  useDocumentTitle('Ask My Policy');
   const [searchParams] = useSearchParams();
   const [policies, setPolicies] = useState<PolicySummary[]>([]);
   const [selectedPolicyId, setSelectedPolicyId] = useState<string>('');
@@ -306,6 +308,17 @@ export const AskPolicyPage: React.FC = () => {
 
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   const isNearBottomRef = useRef(true);
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        textareaRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
 
   const handleScroll = () => {
     if (!chatContainerRef.current) return;
@@ -1386,7 +1399,7 @@ export const AskPolicyPage: React.FC = () => {
                   )}
                 </div>
                 <span className="text-[10px] text-slate-400 hidden sm:inline">
-                  Press Enter to send, Shift+Enter for newline
+                  {question.length > 0 ? `${question.length} chars • ` : '⌘K focus • '}Enter to send
                 </span>
               </div>
 
