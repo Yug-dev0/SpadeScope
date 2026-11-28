@@ -49,3 +49,20 @@ def parse_page_selection(value: str | None) -> tuple[int, ...]:
 
 def is_explicitly_unreliable(page_number: int, flagged: tuple[int, ...]) -> bool:
     return page_number in flagged
+
+
+def format_page_selection(pages: tuple[int, ...] | list[int]) -> str:
+    """Format sorted page numbers compactly, e.g. (1, 2, 3, 7) -> '1-3, 7'."""
+    unique = sorted({p for p in pages if p > 0})
+    if not unique:
+        return ""
+    ranges: list[str] = []
+    start = prev = unique[0]
+    for page in unique[1:]:
+        if page == prev + 1:
+            prev = page
+            continue
+        ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+        start = prev = page
+    ranges.append(f"{start}" if start == prev else f"{start}-{prev}")
+    return ", ".join(ranges)
