@@ -78,6 +78,11 @@ def test_redact_mongo_uri_masks_passwords():
     assert redact_mongo_uri("") == "<not configured>"
     assert redact_mongo_uri(None) == "<not configured>"
 
+    query_secret = "mongodb+srv://cluster0.test.mongodb.net/spadescope?password=MyQuerySecret99&retryWrites=true"
+    masked_query = redact_mongo_uri(query_secret)
+    assert "MyQuerySecret99" not in masked_query
+    assert "password=*****" in masked_query
+
 
 def test_sanitize_mongo_error_strips_passwords_and_uris():
     """Exceptions containing connection strings must be stripped before reporting."""
