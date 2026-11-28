@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from backend.api.deps import get_cached_policy, get_current_user
 from backend.api.schemas import (
@@ -72,6 +72,7 @@ def rehearse_claim(
 @router.get("/history")
 def get_rehearsal_history(
     policy_id: str | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
     current_user: AuthUser = Depends(get_current_user),
 ) -> list[dict[str, Any]]:
     """Return past claim rehearsals performed by the authenticated user."""
@@ -104,7 +105,7 @@ def get_rehearsal_history(
             user_id=current_user.user_id,
             policy_id=policy_id.strip() if policy_id else None,
             analysis_type="claim_rehearsal",
-            limit=20,
+            limit=limit,
         )
         return records
     except Exception as exc:
