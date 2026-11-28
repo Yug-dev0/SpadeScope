@@ -65,6 +65,7 @@ export const ClauseAuditTicker: React.FC = () => {
             {doubled.map((item, idx) => (
               <div
                 key={`${item.label}-${idx}`}
+                title={`${item.label}: ${item.detail}`}
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium shadow-2xs transition-transform duration-200 hover:scale-[1.03] ${toneStyles[item.tone]}`}
               >
                 {renderToneIcon(item.tone)}
