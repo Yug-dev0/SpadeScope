@@ -38,15 +38,25 @@ export const Navbar: React.FC = () => {
     setProfileMenuOpen(false);
   }, [location.pathname]);
 
-  // Click outside listener for profile menu
+  // Click outside & Escape key listener for menus
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
         setProfileMenuOpen(false);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setProfileMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const navItems = [
@@ -123,7 +133,10 @@ export const Navbar: React.FC = () => {
           {/* User profile menu */}
           <div className="relative" ref={profileRef}>
             <button
+              type="button"
               onClick={() => setProfileMenuOpen((prev) => !prev)}
+              aria-expanded={profileMenuOpen}
+              aria-haspopup="menu"
               className="flex items-center gap-2 rounded-lg border border-slate-200/80 bg-slate-50/50 p-1.5 sm:px-2.5 sm:py-1.5 transition hover:bg-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
               title="Account Menu"
             >
@@ -189,8 +202,10 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile hamburger menu button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 lg:hidden hover:bg-slate-100 focus:outline-hidden"
+            aria-expanded={mobileMenuOpen}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 lg:hidden hover:bg-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
