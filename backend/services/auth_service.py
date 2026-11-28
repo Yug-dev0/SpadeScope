@@ -145,6 +145,34 @@ class AuthService:
         return True, None
 
     @staticmethod
+    def assess_password_strength(password: str | None) -> dict[str, Any]:
+        """Return a non-blocking password strength assessment (score 0-4, label, feedback)."""
+        if not password:
+            return {"score": 0, "label": "empty", "feedback": ["Enter a password."]}
+        feedback: list[str] = []
+        score = 0
+        if len(password) >= MIN_PASSWORD_LENGTH:
+            score += 1
+        else:
+            feedback.append(f"Use at least {MIN_PASSWORD_LENGTH} characters.")
+        if len(password) >= 10:
+            score += 1
+        else:
+            feedback.append("Use 10+ characters for stronger protection.")
+        if any(c.isdigit() for c in password) and any(c.isalpha() for c in password):
+            score += 1
+        else:
+            feedback.append("Mix letters and numbers.")
+        if any(not c.isalnum() for c in password) or (
+            any(c.isupper() for c in password) and any(c.islower() for c in password)
+        ):
+            score += 1
+        else:
+            feedback.append("Add mixed case or a symbol.")
+        labels = ["weak", "fair", "good", "strong", "excellent"]
+        return {"score": score, "label": labels[min(score, 4)], "feedback": feedback}
+
+    @staticmethod
     def _deterministic_offline_uid(email: str) -> str:
         """Generate a stable, collision-resistant user id for offline session accounts."""
         h = hashlib.sha256(email.strip().lower().encode("utf-8")).hexdigest()[:16]
