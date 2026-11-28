@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary, ComparisonResponse, ProtectionGapItem } from '../lib/types';
+import { CopyButton } from '../components/CopyButton';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ComparisonPage: React.FC = () => {
@@ -584,6 +585,29 @@ export const ComparisonPage: React.FC = () => {
       {/* Comparison Results */}
       {result && (
         <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs">
+            <div className="text-xs text-slate-600">
+              <span className="font-bold text-slate-900">
+                {formatPolicyDisplayName(result.policy_a_name)}
+              </span>{' '}
+              vs{' '}
+              <span className="font-bold text-slate-900">
+                {formatPolicyDisplayName(result.policy_b_name)}
+              </span>
+            </div>
+            <CopyButton
+              label="Copy Summary"
+              text={[
+                `SpadeScope Comparison: ${result.policy_a_name} vs ${result.policy_b_name}`,
+                ...result.dimensions.map(
+                  (d) => `- ${d.name}: ${d.policy_a_value} | ${d.policy_b_value} (${d.status})`
+                ),
+                ...(result.gaps?.length
+                  ? ['', 'Protection Gaps:', ...result.gaps.map((g) => `* [${g.severity}] ${g.title}: ${g.description}`)]
+                  : []),
+              ].join('\n')}
+            />
+          </div>
           {/* Protection Gap Alerts */}
           {result.gaps && result.gaps.length > 0 && (
             <div className="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-5 space-y-3.5 shadow-2xs">
