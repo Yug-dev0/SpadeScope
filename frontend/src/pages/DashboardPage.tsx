@@ -36,6 +36,7 @@ import { api } from '../lib/api-client';
 import type { DashboardSummaryResponse, PolicySummary, PolicyFactItem } from '../lib/types';
 import { useAuth } from '../context/AuthContext';
 import { CardTilt } from '../components/CardTilt';
+import { SkeletonCard } from '../components/SkeletonCard';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -1314,8 +1315,8 @@ export const DashboardPage: React.FC = () => {
             {/* Document list */}
             {isLoading ? (
               <div className="space-y-2 py-2">
-                <div className="h-14 bg-slate-100 rounded-lg animate-pulse" />
-                <div className="h-14 bg-slate-100 rounded-lg animate-pulse" />
+                <SkeletonCard lines={2} className="p-3" />
+                <SkeletonCard lines={2} className="p-3" />
               </div>
             ) : filteredPolicies.length > 0 ? (
               <div className="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
