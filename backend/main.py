@@ -11,7 +11,9 @@ import logging
 import os
 from pathlib import Path
 import sys
+import time
 from typing import Any
+import uuid
 
 # Ensure repository root is on sys.path
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,6 +141,20 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization", "Accept", "Origin", "X-Requested-With"],
 )
+
+
+@app.middleware("http")
+async def request_observability_middleware(request: Request, call_next: Any):
+    """Attach a correlation X-Request-ID and processing latency header to every response."""
+    incoming_id = request.headers.get("X-Request-ID", "").strip()
+    request_id = incoming_id[:64] if incoming_id else uuid.uuid4().hex
+    start = time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = (time.perf_counter() - start) * 1000.0
+    response.headers["X-Request-ID"] = request_id
+    response.headers["X-Process-Time-Ms"] = f"{elapsed_ms:.2f}"
+    return response
+
 
 app.include_router(api_router)
 
