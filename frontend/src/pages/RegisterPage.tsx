@@ -3,12 +3,34 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Mail, Lock, User as UserIcon, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthLayout } from '../layouts/AuthLayout';
+import { CapsLockHint } from '../components/CapsLockHint';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
+function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
+  if (!pw) return { score: 0, label: '', color: 'bg-slate-200' };
+  let score = 0;
+  if (pw.length >= 6) score += 1;
+  if (pw.length >= 10) score += 1;
+  if (/[a-z]/i.test(pw) && /\d/.test(pw)) score += 1;
+  if (/[^a-zA-Z0-9]/.test(pw) || (/[A-Z]/.test(pw) && /[a-z]/.test(pw))) score += 1;
+  const meta = [
+    { label: 'Too short', color: 'bg-rose-500' },
+    { label: 'Weak', color: 'bg-rose-500' },
+    { label: 'Fair', color: 'bg-amber-500' },
+    { label: 'Good', color: 'bg-teal-500' },
+    { label: 'Strong', color: 'bg-emerald-600' },
+  ];
+  return { score, ...meta[Math.min(score, 4)] };
+}
 
 export const RegisterPage: React.FC = () => {
+  useDocumentTitle('Create Account');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
+  const strength = getPasswordStrength(password);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -144,6 +166,8 @@ export const RegisterPage: React.FC = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onKeyUp={(e) => setCapsLockOn(e.getModifierState('CapsLock'))}
+              onBlur={() => setCapsLockOn(false)}
               placeholder="At least 6 characters"
               autoComplete="new-password"
               disabled={isSubmitting}
@@ -158,6 +182,24 @@ export const RegisterPage: React.FC = () => {
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4 text-slate-400" />}
             </button>
           </div>
+          <CapsLockHint active={capsLockOn} />
+          {password && (
+            <div className="mt-2 space-y-1">
+              <div className="grid grid-cols-4 gap-1">
+                {[1, 2, 3, 4].map((bar) => (
+                  <div
+                    key={bar}
+                    className={`h-1 rounded-full transition-colors duration-300 ${
+                      strength.score >= bar ? strength.color : 'bg-slate-200'
+                    }`}
+                  />
+                ))}
+              </div>
+              <p className="text-[11px] font-medium text-slate-500">
+                Password strength: <span className="text-slate-700 font-semibold">{strength.label}</span>
+              </p>
+            </div>
+          )}
           <p className="mt-1.5 text-[11px] text-slate-400">
             Must contain at least 6 characters. Encrypted securely with salted PBKDF2 hashing.
           </p>
