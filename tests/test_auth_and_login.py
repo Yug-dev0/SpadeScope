@@ -138,3 +138,18 @@ def test_password_reset_notice_guidance():
     notice_generic = AuthService.get_password_reset_notice("")
     assert "administrator" in notice_generic.lower()
 
+
+def test_assess_password_strength_levels():
+    empty = AuthService.assess_password_strength("")
+    assert empty["score"] == 0
+    assert empty["label"] == "empty"
+
+    weak = AuthService.assess_password_strength("abc")
+    assert weak["score"] < 2
+    assert len(weak["feedback"]) >= 1
+
+    strong = AuthService.assess_password_strength("SpadeScope#2026")
+    assert strong["score"] == 4
+    assert strong["label"] == "excellent"
+    assert strong["feedback"] == []
+
