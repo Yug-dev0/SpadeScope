@@ -176,8 +176,9 @@ export const api = {
   },
 
   // Document Library
-  async listPolicies(): Promise<PolicyListResponse> {
-    return request<PolicyListResponse>('/policies');
+  async listPolicies(query?: string): Promise<PolicyListResponse> {
+    const qs = query && query.trim() ? `?q=${encodeURIComponent(query.trim())}` : '';
+    return request<PolicyListResponse>(`/policies${qs}`);
   },
 
   async getPolicy(id: string): Promise<PolicyDetailResponse> {
@@ -307,5 +308,10 @@ export const api = {
   async getClaimRehearsalHistory(policyId?: string): Promise<ClaimRehearsalRecord[]> {
     const query = policyId ? `?policy_id=${encodeURIComponent(policyId)}` : '';
     return request<ClaimRehearsalRecord[]>(`/claim-rehearsal/history${query}`);
+  },
+
+  // Health & Diagnostics
+  async getHealth(): Promise<{ status: string; version?: string; uptime_seconds?: number; database?: { status: string } }> {
+    return request('/health');
   },
 };
