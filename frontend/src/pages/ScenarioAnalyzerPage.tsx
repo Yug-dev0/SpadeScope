@@ -24,8 +24,10 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary, ScenarioResponse, ScenarioRecord } from '../lib/types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ScenarioAnalyzerPage: React.FC = () => {
+  useDocumentTitle('Scenario Analyzer');
   const [searchParams] = useSearchParams();
   const [policies, setPolicies] = useState<PolicySummary[]>([]);
   const [selectedPolicyId, setSelectedPolicyId] = useState<string>('');
@@ -311,9 +313,27 @@ export const ScenarioAnalyzerPage: React.FC = () => {
               <p className="text-[11px] text-slate-500">Parameters for deterministic clause evaluation</p>
             </div>
           </div>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
-            Automated Logic
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setAilment('Type 2 Diabetes Mellitus');
+                setElapsedMonths(18);
+                setElapsedDays(15);
+                setMemberAge(45);
+                setScenarioType('pre_existing_condition');
+                setResult(null);
+                setErrorMsg(null);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer"
+            >
+              <RefreshCw className="h-3 w-3" />
+              <span>Reset</span>
+            </button>
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
+              Automated Logic
+            </span>
+          </div>
         </div>
 
         <form onSubmit={handleEvaluate} className="space-y-4 pt-1">
