@@ -22,11 +22,14 @@ import {
   Ban,
   ChevronDown,
   ChevronUp,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary, ComparisonResponse, ProtectionGapItem } from '../lib/types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ComparisonPage: React.FC = () => {
+  useDocumentTitle('Policy Comparison');
   const [policies, setPolicies] = useState<PolicySummary[]>([]);
   const [policyAId, setPolicyAId] = useState<string>('');
   const [policyBId, setPolicyBId] = useState<string>('');
@@ -377,9 +380,25 @@ export const ComparisonPage: React.FC = () => {
                 <p className="text-[11px] text-slate-500">Select two policy schedules and simulation parameters</p>
               </div>
             </div>
-            <span className="hidden sm:inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
-              Deterministic Gap Engine
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const prevA = policyAId;
+                  setPolicyAId(policyBId);
+                  setPolicyBId(prevA);
+                }}
+                disabled={!policyAId || !policyBId || policyAId === policyBId}
+                title="Swap Baseline Policy A and Comparison Policy B"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40 transition cursor-pointer"
+              >
+                <ArrowLeftRight className="h-3 w-3 text-emerald-600" />
+                <span>Swap A ↔ B</span>
+              </button>
+              <span className="hidden sm:inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                Deterministic Gap Engine
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
