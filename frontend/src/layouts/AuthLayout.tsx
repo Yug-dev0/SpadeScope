@@ -138,6 +138,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             {/* Verbatim Clause Citation */}
             <blockquote
               key={clauseIdx}
+              aria-live="polite"
               className="relative rounded-xl bg-slate-950/80 p-3.5 border border-slate-800 text-xs text-slate-300 leading-relaxed font-sans italic border-l-2 border-l-emerald-500 animate-in fade-in-50 duration-300"
             >
               &ldquo;{activeClause.quote}&rdquo;
