@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # --- Auth Schemas ---
@@ -111,6 +111,11 @@ class AskQuestionRequest(BaseModel):
     question: str
     conversation_id: str | None = None
 
+    @field_validator("policy_id", "question", mode="before")
+    @classmethod
+    def _strip_text_fields(cls, v: Any) -> Any:
+        return v.strip() if isinstance(v, str) else v
+
 
 class AskQuestionResponse(BaseModel):
     verdict: str
@@ -158,6 +163,11 @@ class ScenarioRequest(BaseModel):
     scenario_type: str = "pre_existing_condition"
     room_type: str | None = None
     sum_insured: float | None = None
+
+    @field_validator("policy_id", "ailment", mode="before")
+    @classmethod
+    def _strip_scenario_fields(cls, v: Any) -> Any:
+        return v.strip() if isinstance(v, str) else v
 
 
 class ScenarioResponse(BaseModel):
