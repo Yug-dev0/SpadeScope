@@ -99,6 +99,22 @@ export const PolicyExplorerPage: React.FC = () => {
   const isCurrentBundled = currentPolicy?.status === 'bundled';
   const totalPages = currentPolicy?.page_count || 1;
 
+  // Keyboard arrow navigation when viewing Page Reader tab
+  useEffect(() => {
+    if (activeTab !== 'reader') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'ArrowLeft') {
+        setCurrentPage((p) => Math.max(1, p - 1));
+      } else if (e.key === 'ArrowRight') {
+        setCurrentPage((p) => Math.min(totalPages, p + 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeTab, totalPages]);
+
   const handleDeleteSelectedPolicy = async () => {
     if (!currentPolicy) return;
     const name = currentPolicy.filename || currentPolicy.document_name || 'Policy Document';
