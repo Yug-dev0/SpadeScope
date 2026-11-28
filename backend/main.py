@@ -198,6 +198,20 @@ def api_health() -> dict[str, Any]:
     }
 
 
+@app.get("/api/v1/health/ready", tags=["Health"])
+def api_readiness() -> dict[str, Any]:
+    """Lightweight readiness probe reporting cached policy count and database readiness."""
+    from backend.api.deps import get_all_cached_policies
+    db_report = check_mongodb_health()
+    bundled_count = len(get_all_cached_policies())
+    return {
+        "ready": True,
+        "version": app.version,
+        "cached_policies": bundled_count,
+        "database_status": db_report.status.value,
+    }
+
+
 # Mount built React assets if dist/ directory exists
 _dist_dir = ROOT / "frontend" / "dist"
 if _dist_dir.exists():
