@@ -146,31 +146,48 @@ def check_mongodb_health(uri: str | None = None) -> DatabaseHealthReport:
         )
 
 
-def main() -> int:
-    """CLI runner: python -m backend.database.healthcheck"""
-    print("=" * 65)
-    print("SpadeScope MongoDB Atlas Health Check")
-    print("=" * 65)
-
+def main(argv: list[str] | None = None) -> int:
+    """CLI runner: python -m backend.database.healthcheck [--json]"""
+    args = sys.argv[1:] if argv is None else argv
+    json_mode = "--json" in args
     report = check_mongodb_health()
 
-    print(f"Status:        {report.status.value.upper()}")
-    print(f"Target DB:     {report.database_name}")
-    print(f"Cluster URI:   {report.redacted_uri}")
-    if report.latency_ms > 0:
-        print(f"Ping Latency:  {report.latency_ms:.1f} ms")
-    print(f"Diagnostic:    {report.message}")
-    print("=" * 65)
-
-    if report.status == DatabaseHealthStatus.CONNECTED:
-        print("[SUCCESS] MongoDB Atlas connection verified and operational.")
-        return 0
-    elif report.status == DatabaseHealthStatus.NOT_CONFIGURED:
-        print("[NOTICE] Running in safe offline mode. Set MONGODB_URI to enable Atlas persistence.")
-        return 0
+    if json_mode:
+        import json
+        print(
+            json.dumps(
+                {
+                    "status": report.status.value,
+                    "database_name": report.database_name,
+                    "redacted_uri": report.redacted_uri,
+                    "latency_ms": report.latency_ms,
+                    "message": report.message,
+                },
+                indent=2,
+            )
+        )
     else:
-        print(f"[FAIL] MongoDB connection verification failed ({report.status.value}).")
-        return 1
+        print("=" * 65)
+        print("SpadeScope MongoDB Atlas Health Check")
+        print("=" * 65)
+        print(f"Status:        {report.status.value.upper()}")
+        print(f"Target DB:     {report.database_name}")
+        print(f"Cluster URI:   {report.redacted_uri}")
+        if report.latency_ms > 0:
+            print(f"Ping Latency:  {report.latency_ms:.1f} ms")
+        print(f"Diagnostic:    {report.message}")
+        print("=" * 65)
+
+        if report.status == DatabaseHealthStatus.CONNECTED:
+            print("[SUCCESS] MongoDB Atlas connection verified and operational.")
+        elif report.status == DatabaseHealthStatus.NOT_CONFIGURED:
+            print("[NOTICE] Running in safe offline mode. Set MONGODB_URI to enable Atlas persistence.")
+        else:
+            print(f"[FAIL] MongoDB connection verification failed ({report.status.value}).")
+
+    if report.status in (DatabaseHealthStatus.CONNECTED, DatabaseHealthStatus.NOT_CONFIGURED):
+        return 0
+    return 1
 
 
 if __name__ == "__main__":
