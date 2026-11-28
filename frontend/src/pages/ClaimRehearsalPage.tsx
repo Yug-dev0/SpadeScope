@@ -34,8 +34,11 @@ import type {
   ClaimRehearsalRecord,
   PolicySummary,
 } from '../lib/types';
+import { CopyButton } from '../components/CopyButton';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ClaimRehearsalPage: React.FC = () => {
+  useDocumentTitle('Claim Rehearsal');
   const [searchParams] = useSearchParams();
   const preselectedPolicyId = searchParams.get('policy') || '';
 
@@ -836,11 +839,14 @@ export const ClaimRehearsalPage: React.FC = () => {
                           <span className="rounded-md bg-emerald-100/80 text-emerald-900 px-2.5 py-0.5 text-[10px] font-bold">
                             Page {clause.page_number} ({clause.chunk_id})
                           </span>
-                          {clause.topic && (
-                            <span className="text-[11px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200/60">
-                              {clause.topic}
-                            </span>
-                          )}
+                          <div className="flex items-center gap-2">
+                            {clause.topic && (
+                              <span className="text-[11px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200/60">
+                                {clause.topic}
+                              </span>
+                            )}
+                            <CopyButton text={clause.quote} label="Copy clause" />
+                          </div>
                         </div>
                         <p className="italic text-slate-800 leading-relaxed text-xs border-l-2 border-emerald-500 pl-3 py-0.5">
                           &ldquo;{clause.quote}&rdquo;
