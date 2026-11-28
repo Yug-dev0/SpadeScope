@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary } from '../lib/types';
+import { ToastBanner } from '../components/ToastBanner';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const DocumentLibraryPage: React.FC = () => {
@@ -126,17 +127,11 @@ export const DocumentLibraryPage: React.FC = () => {
 
       {/* Notifications */}
       {errorMsg && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
-          <span>{errorMsg}</span>
-        </div>
+        <ToastBanner tone="error" message={errorMsg} onDismiss={() => setErrorMsg(null)} />
       )}
 
       {successMsg && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
-          <span>{successMsg}</span>
-        </div>
+        <ToastBanner tone="success" message={successMsg} onDismiss={() => setSuccessMsg(null)} />
       )}
 
       {/* Upload Dropzone */}
