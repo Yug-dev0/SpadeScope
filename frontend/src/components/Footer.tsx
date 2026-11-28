@@ -410,9 +410,11 @@ export const Footer: React.FC<FooterProps> = ({ isLanding = false }) => {
 
             {/* Back to Top Smooth Trigger */}
             <button
+              type="button"
               onClick={scrollToTop}
               title="Scroll back to top"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-emerald-500/50 hover:bg-slate-800 hover:text-white transition-all active:scale-95 shadow-sm group"
+              aria-label="Scroll back to top"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-emerald-500/50 hover:bg-slate-800 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 transition-all active:scale-95 shadow-sm group cursor-pointer"
             >
               <span>Back to Top</span>
               <ArrowUp className="h-3.5 w-3.5 text-emerald-400 group-hover:-translate-y-0.5 transition-transform" />
