@@ -14,14 +14,18 @@ import {
   Search,
   ClipboardCheck,
   Download,
+  X,
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary } from '../lib/types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const DocumentLibraryPage: React.FC = () => {
+  useDocumentTitle('Document Library');
   const [policies, setPolicies] = useState<PolicySummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -138,9 +142,14 @@ export const DocumentLibraryPage: React.FC = () => {
       {/* Upload Dropzone */}
       <div
         onClick={() => fileInputRef.current?.click()}
-        onDragOver={(e) => e.preventDefault()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragOver(true);
+        }}
+        onDragLeave={() => setIsDragOver(false)}
         onDrop={(e) => {
           e.preventDefault();
+          setIsDragOver(false);
           if (e.dataTransfer.files?.[0]) {
             handleFileUpload(e.dataTransfer.files[0]);
           }
@@ -148,6 +157,8 @@ export const DocumentLibraryPage: React.FC = () => {
         className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${
           isUploading
             ? 'border-emerald-400 bg-emerald-50/50 pointer-events-none'
+            : isDragOver
+            ? 'border-emerald-500 bg-emerald-50/70 scale-[1.005]'
             : 'border-slate-300 bg-white hover:border-emerald-500 hover:bg-slate-50/50'
         }`}
       >
@@ -194,10 +205,21 @@ export const DocumentLibraryPage: React.FC = () => {
             <input
               type="text"
               placeholder="Search policies..."
+              aria-label="Search uploaded policies"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                aria-label="Clear policy search"
+                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
