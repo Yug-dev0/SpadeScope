@@ -15,7 +15,8 @@ auth_service = AuthService()
 @router.post("/register", response_model=AuthResponse)
 def register(req: RegisterRequest, response: Response, request: Request) -> AuthResponse:
     """Register a new user account with salted password in MongoDB Atlas."""
-    res = auth_service.register(req.email, req.password, req.display_name)
+    normalized_email = (req.email or "").strip().lower()
+    res = auth_service.register(normalized_email, req.password, req.display_name)
     if not res.success or res.user is None:
         err = res.error_message or "Registration failed."
         status_code = status.HTTP_409_CONFLICT if res.status == AuthStatus.ACCOUNT_EXISTS else status.HTTP_400_BAD_REQUEST
@@ -51,7 +52,8 @@ def register(req: RegisterRequest, response: Response, request: Request) -> Auth
 @router.post("/login", response_model=AuthResponse)
 def login(req: LoginRequest, response: Response, request: Request) -> AuthResponse:
     """Authenticate existing credentials against MongoDB Atlas or configured admin."""
-    res = auth_service.authenticate(req.email, req.password)
+    normalized_email = (req.email or "").strip().lower()
+    res = auth_service.authenticate(normalized_email, req.password)
     if not res.success or res.user is None:
         err = res.error_message or "Invalid email or password."
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=err)
