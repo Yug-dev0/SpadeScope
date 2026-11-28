@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from backend.api.deps import get_all_cached_policies, get_current_user
+from backend.api.helpers import cached_policy_to_summary, db_policy_to_summary
 from backend.api.schemas import DashboardSummaryResponse, PolicySummary
 from backend.database.client import get_database
 from backend.database.healthcheck import check_mongodb_health
@@ -43,23 +44,7 @@ def get_dashboard_summary(current_user: AuthUser = Depends(get_current_user)) ->
             policies = p_repo.list_user_policies(current_user.user_id, limit=5)
             total_policies = p_repo.count_user_policies(current_user.user_id)
             for p in policies:
-                raw_created = p.get("created_at")
-                created_at_str = (
-                    raw_created.isoformat()
-                    if hasattr(raw_created, "isoformat")
-                    else (str(raw_created) if raw_created is not None else None)
-                )
-                recent_policies.append(
-                    PolicySummary(
-                        id=p.get("id", ""),
-                        document_name=p.get("document_name", "Untitled Policy"),
-                        document_hash=p.get("document_hash", ""),
-                        page_count=p.get("page_count", 1),
-                        processing_status=p.get("processing_status", "processed"),
-                        created_at=created_at_str,
-                        metadata=p.get("metadata", {}),
-                    )
-                )
+                recent_policies.append(db_policy_to_summary(p))
 
             total_convs = c_repo.count_user_conversations(current_user.user_id)
             convs = c_repo.list_user_conversations(current_user.user_id, limit=1)
@@ -76,24 +61,7 @@ def get_dashboard_summary(current_user: AuthUser = Depends(get_current_user)) ->
     for cp in get_all_cached_policies(current_user.user_id):
         if cp.fingerprint not in seen_hashes:
             seen_hashes.add(cp.fingerprint)
-            recent_policies.append(
-                PolicySummary(
-                    id=cp.fingerprint,
-                    policy_id=cp.fingerprint,
-                    document_name=cp.filename,
-                    filename=cp.filename,
-                    document_hash=cp.fingerprint,
-                    page_count=cp.page_count,
-                    total_characters=cp.extracted_characters,
-                    total_chunks=len(cp.chunks),
-                    processing_status="processed",
-                    status="bundled",
-                    metadata={
-                        "char_count": cp.extracted_characters,
-                        "chunk_count": len(cp.chunks),
-                    },
-                )
-            )
+            recent_policies.append(cached_policy_to_summary(cp, status_label="bundled"))
     total_policies = max(total_policies, len(recent_policies))
 
     return DashboardSummaryResponse(
