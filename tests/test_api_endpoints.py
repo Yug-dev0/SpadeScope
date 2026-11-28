@@ -317,3 +317,19 @@ def test_conversations_listing_and_deletion_api(auth_headers):
     del_res = client.delete("/api/v1/qa/conversations/nonexistent_id", headers=auth_headers)
     assert del_res.status_code == 200
     assert del_res.json()["success"] is False
+
+
+def test_policies_search_query_and_history_limit_validation(auth_headers, sample_policy):
+    res_match = client.get("/api/v1/policies?q=Sample", headers=auth_headers)
+    assert res_match.status_code == 200
+    assert res_match.json()["total"] >= 1
+
+    res_none = client.get("/api/v1/policies?q=__nonexistent_policy_xyz__", headers=auth_headers)
+    assert res_none.status_code == 200
+    assert res_none.json()["total"] == 0
+
+    # Clamped history limits reject out-of-range values cleanly
+    assert client.get("/api/v1/scenarios/history?limit=0", headers=auth_headers).status_code == 422
+    assert client.get("/api/v1/scenarios/history?limit=10", headers=auth_headers).status_code == 200
+    assert client.get("/api/v1/claim-rehearsal/history?limit=101", headers=auth_headers).status_code == 422
+    assert client.get("/api/v1/claim-rehearsal/history?limit=5", headers=auth_headers).status_code == 200
