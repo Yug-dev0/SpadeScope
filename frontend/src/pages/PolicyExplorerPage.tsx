@@ -17,8 +17,11 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api-client';
 import type { PolicySummary, PolicyFactItem, PolicyPageTextResponse } from '../lib/types';
+import { CopyButton } from '../components/CopyButton';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const PolicyExplorerPage: React.FC = () => {
+  useDocumentTitle('Policy Explorer');
   const [searchParams] = useSearchParams();
   const [policies, setPolicies] = useState<PolicySummary[]>([]);
   const [selectedPolicyId, setSelectedPolicyId] = useState<string>('');
@@ -347,7 +350,10 @@ export const PolicyExplorerPage: React.FC = () => {
                       <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                       Grounded candidate
                     </span>
-                    <span>Confidence: {(fact.confidence * 100).toFixed(0)}%</span>
+                    <div className="flex items-center gap-2">
+                      <span>Confidence: {(fact.confidence * 100).toFixed(0)}%</span>
+                      <CopyButton text={fact.text} label="Copy" />
+                    </div>
                   </div>
                 </div>
               ))}
@@ -377,18 +383,21 @@ export const PolicyExplorerPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2">
+              {pageData?.text && <CopyButton text={pageData.text} label="Copy page" />}
               <button
+                type="button"
                 disabled={currentPage <= 1 || isLoadingPage}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Previous</span>
               </button>
               <button
+                type="button"
                 disabled={currentPage >= totalPages || isLoadingPage}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="h-3.5 w-3.5" />
