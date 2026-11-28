@@ -281,9 +281,29 @@ export const ClaimRehearsalPage: React.FC = () => {
                   <p className="text-[11px] text-slate-500">Configure parameters for evidence analysis</p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
-                5 Engines Active
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTreatment('');
+                    setExpense('250000');
+                    setMemberAge('62');
+                    setDurationMonths('18');
+                    setRoomCategory('single_private');
+                    setHospitalType('network_cashless');
+                    setIsPreExisting(false);
+                    setIsEmergency(false);
+                    setError(null);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>Reset</span>
+                </button>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                  5 Engines Active
+                </span>
+              </div>
             </div>
 
             <form onSubmit={handleRunRehearsal} className="space-y-4 pt-4 text-xs">
