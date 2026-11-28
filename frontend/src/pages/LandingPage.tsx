@@ -42,6 +42,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { Footer } from '../components/Footer';
 import { ClauseAuditTicker } from '../components/ClauseAuditTicker';
+import { CopyButton } from '../components/CopyButton';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Register GSAP ScrollTrigger plugin once
 gsap.registerPlugin(ScrollTrigger);
@@ -306,6 +308,7 @@ const CardTilt: React.FC<CardTiltProps> = ({
 // ============================================================================
 
 export const LandingPage: React.FC = () => {
+  useDocumentTitle();
   const { isAuthenticated } = useAuth();
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -1125,9 +1128,12 @@ export const LandingPage: React.FC = () => {
                       ref={badgeRightRef}
                       className="mt-3 rounded-lg bg-white p-3 border border-emerald-200/90 shadow-2xs text-[11px] text-slate-600"
                     >
-                      <div className="flex items-center justify-between text-emerald-800 font-semibold mb-1">
+                      <div className="flex items-center justify-between gap-2 text-emerald-800 font-semibold mb-1">
                         <span>Verbatim Citation Verification</span>
-                        <span className="text-[10px] font-mono text-emerald-600">0 Tokens Injected</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono text-emerald-600">0 Tokens Injected</span>
+                          <CopyButton text={selectedScenario.policyExcerpt} label="Copy" />
+                        </div>
                       </div>
                       <p className="italic text-slate-700 line-clamp-2">
                         &ldquo;{selectedScenario.policyExcerpt}&rdquo;
