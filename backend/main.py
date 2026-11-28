@@ -37,6 +37,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger("spadescope.api")
+_PROCESS_STARTED_AT = time.monotonic()
 
 
 @asynccontextmanager
@@ -180,10 +181,12 @@ def root_status(request: Request) -> Any:
 
 @app.get("/api/v1/health", tags=["Health"])
 def api_health() -> dict[str, Any]:
-    """Detailed health check reporting provider model, retrieval window, and database status."""
+    """Detailed health check reporting version, uptime, provider model, retrieval window, and database status."""
     db_report = check_mongodb_health()
     return {
         "status": "healthy",
+        "version": app.version,
+        "uptime_seconds": round(max(0.0, time.monotonic() - _PROCESS_STARTED_AT), 2),
         "groq_model": settings.groq_model,
         "retrieval_top_k": settings.retrieval_top_k,
         "database": {
