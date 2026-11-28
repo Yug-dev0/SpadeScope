@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "npm run dev --prefix frontend",
     "build": "npm run build --prefix frontend",
+    "build:all": "npm run build --prefix frontend && pytest -q",
+    "typecheck:frontend": "npx --prefix frontend tsc --noEmit",
     "preview": "npm run preview --prefix frontend",
     "start:backend": "python -m backend.main",
     "test:backend": "pytest",
-    "test:db": "python scripts/healthcheck_db.py"
+    "test:db": "python scripts/healthcheck_db.py",
+    "check:env": "python scripts/check_env.py"
   }
 }
