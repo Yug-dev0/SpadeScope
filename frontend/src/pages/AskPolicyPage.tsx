@@ -919,8 +919,19 @@ export const AskPolicyPage: React.FC = () => {
                   value={conversationSearch}
                   onChange={(e) => setConversationSearch(e.target.value)}
                   placeholder="Search chats..."
-                  className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                  aria-label="Search past chats"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-7 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
                 />
+                {conversationSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setConversationSearch('')}
+                    aria-label="Clear chat search"
+                    className="absolute right-2 text-slate-400 hover:text-white text-xs cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
             )}
 
