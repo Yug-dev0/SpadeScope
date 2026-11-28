@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile, status
 
 from backend.api.deps import (
     cache_processed_policy,
@@ -16,6 +16,7 @@ from backend.api.deps import (
     remove_cached_policy,
     store_offline_raw_policy,
 )
+from backend.api.helpers import cached_policy_to_summary, db_policy_to_summary
 from backend.api.schemas import (
     FactItem,
     PageTextResponse,
@@ -153,7 +154,10 @@ async def upload_policy(
 
 
 @router.get("", response_model=PolicyListResponse)
-def list_policies(current_user: AuthUser = Depends(get_current_user)) -> PolicyListResponse:
+def list_policies(
+    q: str | None = Query(default=None, max_length=120),
+    current_user: AuthUser = Depends(get_current_user),
+) -> PolicyListResponse:
     """List all policies accessible by the user, combining user uploads and preloaded policies."""
     db = get_database()
     items: list[PolicySummary] = []
@@ -174,18 +178,7 @@ def list_policies(current_user: AuthUser = Depends(get_current_user)) -> PolicyL
                         owner_k = _cache_key(p_hash, current_user.user_id)
                         _POLICY_ALIASES[p_id] = owner_k if owner_k in _POLICY_MEMORY_CACHE else p_hash
 
-                items.append(
-                    PolicySummary(
-                        id=p_id,
-                        document_name=d.get("document_name", "Untitled Policy"),
-                        document_hash=p_hash,
-                        page_count=d.get("page_count", 1),
-                        processing_status=d.get("processing_status", "processed"),
-                        created_at=d.get("created_at", "").isoformat() if hasattr(d.get("created_at"), "isoformat") else str(d.get("created_at", "")),
-                        updated_at=d.get("updated_at", "").isoformat() if hasattr(d.get("updated_at"), "isoformat") else str(d.get("updated_at", "")),
-                        metadata=d.get("metadata", {}),
-                    )
-                )
+                items.append(db_policy_to_summary(d))
         except Exception as exc:
             logger.warning("Error querying policies from MongoDB: %s", exc)
 
@@ -193,24 +186,7 @@ def list_policies(current_user: AuthUser = Depends(get_current_user)) -> PolicyL
     for cached in get_all_cached_policies(current_user.user_id):
         if cached.fingerprint not in seen_hashes:
             seen_hashes.add(cached.fingerprint)
-            items.append(
-                PolicySummary(
-                    id=cached.fingerprint,
-                    policy_id=cached.fingerprint,
-                    document_name=cached.filename,
-                    filename=cached.filename,
-                    document_hash=cached.fingerprint,
-                    page_count=cached.page_count,
-                    total_characters=cached.extracted_characters,
-                    total_chunks=len(cached.chunks),
-                    processing_status="processed",
-                    status="bundled",
-                    metadata={
-                        "char_count": cached.extracted_characters,
-                        "chunk_count": len(cached.chunks),
-                    },
-                )
-            )
+            items.append(cached_policy_to_summary(cached, status_label="bundled"))
 
     # 3. Check for offline stored raw policies belonging to user if not already present
     from backend.api.deps import _OFFLINE_RAW_BYTES
@@ -222,24 +198,16 @@ def list_policies(current_user: AuthUser = Depends(get_current_user)) -> PolicyL
                 cached_rebuilt = get_cached_policy(doc_hash, current_user.user_id)
                 if cached_rebuilt and cached_rebuilt.fingerprint not in seen_hashes:
                     seen_hashes.add(cached_rebuilt.fingerprint)
-                    items.append(
-                        PolicySummary(
-                            id=cached_rebuilt.fingerprint,
-                            policy_id=cached_rebuilt.fingerprint,
-                            document_name=cached_rebuilt.filename,
-                            filename=cached_rebuilt.filename,
-                            document_hash=cached_rebuilt.fingerprint,
-                            page_count=cached_rebuilt.page_count,
-                            total_characters=cached_rebuilt.extracted_characters,
-                            total_chunks=len(cached_rebuilt.chunks),
-                            processing_status="processed",
-                            status="offline",
-                            metadata={
-                                "char_count": cached_rebuilt.extracted_characters,
-                                "chunk_count": len(cached_rebuilt.chunks),
-                            },
-                        )
-                    )
+                    items.append(cached_policy_to_summary(cached_rebuilt, status_label="offline"))
+
+    if q and q.strip():
+        needle = q.strip().lower()
+        items = [
+            item
+            for item in items
+            if needle in (item.filename or item.document_name or "").lower()
+            or needle in (item.id or "").lower()
+        ]
 
     return PolicyListResponse(policies=items, total=len(items))
 
