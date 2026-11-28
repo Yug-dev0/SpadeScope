@@ -3,11 +3,15 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthLayout } from '../layouts/AuthLayout';
+import { CapsLockHint } from '../components/CapsLockHint';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const LoginPage: React.FC = () => {
+  useDocumentTitle('Sign In');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -113,6 +117,8 @@ export const LoginPage: React.FC = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onKeyUp={(e) => setCapsLockOn(e.getModifierState('CapsLock'))}
+              onBlur={() => setCapsLockOn(false)}
               placeholder="Enter your password"
               autoComplete="current-password"
               disabled={isSubmitting}
@@ -127,6 +133,7 @@ export const LoginPage: React.FC = () => {
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4 text-slate-400" />}
             </button>
           </div>
+          <CapsLockHint active={capsLockOn} />
         </div>
 
         {/* Submit Button */}
