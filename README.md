@@ -208,7 +208,8 @@ Indian health insurance policies are notoriously dense legal instruments—often
 | `GET` | `/api/v1/rehearsal/history` | Retrieve past claim rehearsal records | Yes |
 | `POST` | `/api/v1/comparison/matrix` | Compare two policies across 7 dimensions | Yes |
 | `GET` | `/api/v1/dashboard/summary` | Retrieve dashboard portfolio & engine summary | Yes |
-| `GET` | `/api/v1/health` | Service & MongoDB Atlas health check | No |
+| `GET` | `/api/v1/health` | Service, uptime & MongoDB Atlas health check | No |
+| `GET` | `/api/v1/health/ready` | Lightweight readiness probe for orchestration | No |
 
 Interactive OpenAPI docs are available at `/docs` when the backend is running.
 
@@ -295,11 +296,12 @@ pytest -q
 
 # Verify frontend TypeScript & production bundle
 npm run build --prefix frontend
+
+# Run non-secret environment diagnostics
+python scripts/check_env.py
 ```
 
-```text
-===================== 285 passed, 1 skipped in 9.67s =====================
-```
+Automated CI checks run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for development guidelines and keyboard shortcuts (`⌘K` to focus Q&A input, `←`/`→` in Policy Explorer Reader, `Esc` to dismiss menus).
 
 **What the suite verifies:**
 1. **Evidence Grounding**: Unicode NFKC normalization and verbatim quote boundary enforcement.
